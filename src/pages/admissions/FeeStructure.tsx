@@ -1,0 +1,210 @@
+import Layout from "@/components/Layout";
+import PageHero from "@/components/PageHero";
+import { admissionsContent } from "@/content/admissions";
+import { schoolConfig } from "@/schoolConfig";
+import { CreditCard, FileText, Info, AlertCircle } from "lucide-react";
+
+const FeeStructure = () => {
+  const { feeStructure } = admissionsContent;
+
+  return (
+    <Layout>
+      <PageHero
+        title="Fees Structure"
+        breadcrumbs={[
+          { label: "Admissions", path: "/admissions/admission-process" },
+          { label: "Fees Structure" },
+        ]}
+      />
+
+      {/* Header Overview */}
+      <section className="py-14 lg:py-18">
+        <div className="container mx-auto px-4 max-w-4xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-indian-green mb-3">
+            Transparent Pricing
+          </p>
+          <h1
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-logo-navy mb-5"
+            style={{ fontFamily: "Poppins, sans-serif" }}
+          >
+            Fee Structure
+          </h1>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            {feeStructure.intro}
+          </p>
+        </div>
+      </section>
+
+      {/* Table 1: New Admission Fees */}
+      <section className="pb-16">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-2">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-saffron-orange">
+                Category 1
+              </span>
+              <h2
+                className="text-2xl md:text-3xl font-bold text-logo-navy"
+                style={{ fontFamily: "Poppins, sans-serif" }}
+              >
+                New Admission Fees
+              </h2>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Applicable to students seeking first-time admission to {schoolConfig.shortName}
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-lg border border-indian-green/10 overflow-hidden">
+            <table className="w-full text-left">
+              <thead className="bg-indian-green text-white">
+                <tr>
+                  <th className="px-6 py-4 text-xs md:text-sm font-semibold uppercase tracking-wider w-20">
+                    Sl. No.
+                  </th>
+                  <th className="px-6 py-4 text-xs md:text-sm font-semibold uppercase tracking-wider">
+                    Grade / Standard
+                  </th>
+                  <th className="px-6 py-4 text-xs md:text-sm font-semibold uppercase tracking-wider text-right">
+                    Annual Fee (₹)
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {feeStructure.newAdmissionFees.map((row, i) => (
+                  <tr
+                    key={row.slNo}
+                    className={`transition-colors hover:bg-emerald-50/50 ${
+                      i % 2 === 0 ? "bg-white" : "bg-[hsl(38_70%_98%)]"
+                    }`}
+                  >
+                    <td className="px-6 py-4 text-sm font-semibold text-muted-foreground">
+                      {row.slNo}
+                    </td>
+                    <td className="px-6 py-4 font-semibold text-logo-navy">
+                      {row.grade}
+                    </td>
+                    <td className="px-6 py-4 text-right font-bold text-indian-green text-lg">
+                      ₹{row.fee.toLocaleString("en-IN")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Table 2: Re-Admission Fees */}
+      <section className="pb-16">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-2">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-indian-green">
+                Category 2
+              </span>
+              <h2
+                className="text-2xl md:text-3xl font-bold text-logo-navy"
+                style={{ fontFamily: "Poppins, sans-serif" }}
+              >
+                Re-Admission Fees
+              </h2>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Applicable to continuing students progressing to the next grade
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-lg border border-indian-green/10 overflow-hidden">
+            <table className="w-full text-left">
+              <thead className="bg-logo-navy text-white">
+                <tr>
+                  <th className="px-6 py-4 text-xs md:text-sm font-semibold uppercase tracking-wider w-20">
+                    Sl. No.
+                  </th>
+                  <th className="px-6 py-4 text-xs md:text-sm font-semibold uppercase tracking-wider">
+                    Grade Progression
+                  </th>
+                  <th className="px-6 py-4 text-xs md:text-sm font-semibold uppercase tracking-wider text-right">
+                    Annual Fee (₹)
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {feeStructure.reAdmissionFees.map((row, i) => (
+                  <tr
+                    key={row.slNo}
+                    className={`transition-colors hover:bg-emerald-50/50 ${
+                      i % 2 === 0 ? "bg-white" : "bg-[hsl(38_70%_98%)]"
+                    }`}
+                  >
+                    <td className="px-6 py-4 text-sm font-semibold text-muted-foreground">
+                      {row.slNo}
+                    </td>
+                    <td className="px-6 py-4 font-semibold text-logo-navy">
+                      {row.transition}
+                    </td>
+                    <td className="px-6 py-4 text-right font-bold text-indian-green text-lg">
+                      ₹{row.fee.toLocaleString("en-IN")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Guidelines & Notes */}
+      <section className="pb-16 bg-[hsl(38_70%_96%)] py-16">
+        <div className="container mx-auto px-4 max-w-5xl grid md:grid-cols-2 gap-6">
+          <div className="bg-white rounded-2xl p-7 shadow-sm border border-indian-green/10">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-11 h-11 rounded-xl bg-indian-green flex items-center justify-center">
+                <CreditCard className="h-5 w-5 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-logo-navy">Payment Guidelines</h3>
+            </div>
+            <ul className="space-y-3">
+              <li className="flex items-start gap-2 text-muted-foreground text-sm">
+                <FileText className="h-4 w-4 text-saffron-orange mt-1 shrink-0" />
+                <span>Fees to be paid within the prescribed schedule at the start of each term.</span>
+              </li>
+              <li className="flex items-start gap-2 text-muted-foreground text-sm">
+                <FileText className="h-4 w-4 text-saffron-orange mt-1 shrink-0" />
+                <span>Payment modes include demand draft, NEFT/RTGS bank transfer, and designated counter payment.</span>
+              </li>
+              <li className="flex items-start gap-2 text-muted-foreground text-sm">
+                <FileText className="h-4 w-4 text-saffron-orange mt-1 shrink-0" />
+                <span>Official receipts are generated immediately upon realization of funds.</span>
+              </li>
+              <li className="flex items-start gap-2 text-muted-foreground text-sm">
+                <FileText className="h-4 w-4 text-saffron-orange mt-1 shrink-0" />
+                <span>Fee structure is subject to revision periodically by the SJR Education Society management.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-white rounded-2xl p-7 shadow-sm border border-indian-green/10">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-11 h-11 rounded-xl bg-saffron-orange flex items-center justify-center">
+                <Info className="h-5 w-5 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-logo-navy">Important Notes</h3>
+            </div>
+            <ul className="space-y-3">
+              {feeStructure.notes.map((n, idx) => (
+                <li key={idx} className="flex items-start gap-2 text-muted-foreground text-sm">
+                  <AlertCircle className="h-4 w-4 text-indian-green mt-1 shrink-0" />
+                  <span>{n}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+};
+
+export default FeeStructure;
