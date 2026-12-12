@@ -1,0 +1,41 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Raw upload sources and large media (exceeds GitHub 100MB limit)
+/Events/
+/Old photos/
+/Photos/
+/Staff photo/
+/video gallery/
+/public/videos/
+*.mp4
+/Auditorium-*/
+/Taekwondo-*/
+/Yoga-*/
+
+
+.vercel
+/data/
+/public/uploads/
